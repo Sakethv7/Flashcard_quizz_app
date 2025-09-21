@@ -1,0 +1,8 @@
+{% extends "cards/base.html" %}
+
+{% block content %}
+  <h2>Quiz Complete!</h2>
+  <p>Your Score: {{ score }} / {{ total }}</p>
+
+  <a href="{% url 'cards:start' %}" class="btn">Play Again</a>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "cards/base.html" %}
+{% block title %}Question {{ qnum }} · Flash Quiz{% endblock %}
+{% block content %}
+<div class="meta">Question {{ qnum }} of {{ qtotal }}</div>
+
+<div class="card">
+  <h2>{{ card.question }}</h2>
+
+  <!-- Show the feedback message -->
+  <div class="flash {% if is_correct %}ok{% else %}bad{% endif %}">
+    {% if is_correct %}
+      ✅ Correct!
+      {% if explanation %}
+        <br><small>{{ explanation }}</small>
+      {% endif %}
+    {% else %}
+      ❌ Wrong. The correct answer was {{ correct_answer }}: {{ correct_text }}
+      {% if explanation %}
+        <br><small>{{ explanation }}</small>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <!-- Show all options with the user's selection highlighted -->
+  <div style="margin: 20px 0;">
+    {% for choice_key, choice_text in card.options %}
+      {% if choice_text %}
+        <div style="padding: 8px; margin: 4px 0; border-radius: 4px; {% if choice_key == selected %}background-color: {% if is_correct %}#d4edda; border-left: 4px solid #28a745;{% else %}#f8d7da; border-left: 4px solid #dc3545;{% endif %}{% elif choice_key == correct_answer and not is_correct %}background-color: #d1ecf1; border-left: 4px solid #17a2b8;{% else %}background-color: #f8f9fa;{% endif %}">
+          <strong>{{ choice_key }}.</strong> {{ choice_text }}
+          {% if choice_key == selected %}
+            <span style="float: right; color: {% if is_correct %}#28a745{% else %}#dc3545{% endif %};">← Your answer</span>
+          {% elif choice_key == correct_answer and not is_correct %}
+            <span style="float: right; color: #17a2b8;">← Correct answer</span>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- Auto-redirect message -->
+  <div style="text-align: center; margin-top: 30px; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
+    <p style="margin: 0; font-size: 18px;">
+      <span id="countdown">3</span> seconds until {% if is_last_question %}results{% else %}next question{% endif %}...
+    </p>
+    <div style="margin-top: 15px;">
+      {% if is_last_question %}
+        <a href="{% url 'cards:result' %}" class="btn btn-primary">See Results Now</a>
+      {% else %}
+        <a href="{% url 'cards:question' %}" class="btn btn-primary">Continue Now</a>
+      {% endif %}
+      <a class="btn" href="{% url 'cards:start' %}">Restart Quiz</a>
+    </div>
+  </div>
+</div>
+
+<script>
+let countdown = 3;
+const countdownElement = document.getElementById('countdown');
+
+const timer = setInterval(() => {
+    countdown--;
+    countdownElement.textContent = countdown;
+    
+    if (countdown <= 0) {
+        clearInterval(timer);
+        // Check if this was the last question
+        {% if is_last_question %}
+            window.location.href = "{% url 'cards:result' %}";
+        {% else %}
+            window.location.href = "{% url 'cards:question' %}";
+        {% endif %}
+    }
+}, 1000);
+</script>
+{% endblock %}

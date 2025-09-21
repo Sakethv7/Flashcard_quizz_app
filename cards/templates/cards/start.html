@@ -1,0 +1,7 @@
+{% extends "cards/base.html" %}
+{% block content %}
+  <h2>Welcome to the Flashcard Quiz!</h2>
+  <a href = "{% url 'cards:begin' %}" class = "btn"> Start Quiz </a>
+  <p> Test your knowledge by starting the quiz.</p>
+
+{% endblock %}

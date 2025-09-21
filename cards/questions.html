@@ -1,0 +1,27 @@
+{% extends "cards/base.html" %}
+{% block title %}Question {{ qnum }} · Flash Quiz{% endblock %}
+{% block content %}
+<div class="meta">Question {{ qnum }} of {{ qtotal }}</div>
+
+<div class="card">
+  <h2>{{ card.question }}</h2>
+
+  <form method="post" action="{% url 'cards:answer' %}">
+    {% csrf_token %}
+    {% for choice_key, choice_text in choices %}
+      {% if choice_text %}
+        <div>
+          <label>
+            <input type="radio" name="choice" value="{{ choice_key }}" required> 
+            {{ choice_key }}. {{ choice_text }}
+          </label>
+        </div>
+      {% endif %}
+    {% endfor %}
+    <p style="margin-top:.75rem;">
+      <button class="btn btn-primary" type="submit">Submit</button>
+      <a class="btn" href="{% url 'cards:start' %}">Restart</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

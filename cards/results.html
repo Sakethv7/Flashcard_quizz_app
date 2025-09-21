@@ -1,0 +1,12 @@
+{% extends "cards/base.html" %}
+{% block title %}Results · Flash Quiz{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Results</h2>
+  <p>You scored <strong>{{ score }}</strong> out of <strong>{{ total }}</strong>.</p>
+  <p>
+    <a href="{% url 'cards:start' %}" class="btn btn-primary">Take Again</a>
+    <a href="/admin/" class="btn">Admin</a>
+  </p>
+</div>
+{% endblock %}
